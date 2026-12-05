@@ -1,0 +1,14 @@
+{
+  "name": "sanzo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:data": "bun tools/build-data.ts",
+    "verify:data": "bun tools/verify-data.ts",
+    "wada": "bun skills/wada-palette/scripts/wada.ts",
+    "test": "bun test"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  }
+}
