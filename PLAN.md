@@ -1,6 +1,6 @@
 # Sanzo: a Wada palette skill for impeccable
 
-Status: phases 1-5 built (2026-12-05); install (phase 6) depends on the open questions
+Status: done (2026-12-05). All six phases built; v0.1.0.
 
 ## Goal
 
@@ -118,14 +118,14 @@ calls. Python/uv is only used if we want to reconvert CMYK with ICC profiles.
    through role tokens, rendered across combinations, modes, and strategies
    to check the roles look right in a real layout. It caught one bug: in
    Committed, the primary button used the field color and vanished on it.
-6. **Install** - symlink into `~/.claude/skills/wada-palette`, and add a
-   `.claude-plugin/marketplace.json` so it can be installed with
-   `/plugin marketplace add bohn002/sanzo`.
+6. **Install** - Claude Code plugin from this repo
+   (`/plugin marketplace add bohn002/sanzo`, then
+   `/plugin install wada-palette@sanzo`), or `./install.sh` to link or copy
+   the skill into `~/.claude/skills` or a project.
 
-## Open questions
+## Decisions
 
-- Skill name: `wada-palette` (proposed).
-- Install: global skill on your machines, plugin, or both?
-- Do you have the physical book? A dozen photo spot-checks would tell us how
-  far the SWOP conversion drifts.
-- Repo visibility and license for our code (MIT proposed, to match the data).
+- Skill name: `wada-palette`.
+- Install: plugin from this repo, plus `install.sh` for a plain skill.
+- No print check against the physical book; the SWOP conversion stands.
+- License: MIT for code and data.

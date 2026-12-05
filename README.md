@@ -10,14 +10,28 @@ for how an agent uses it.
 
 ## Install
 
-The skill is the `skills/wada-palette` folder. Link it where Claude Code
-looks for skills, globally or per project:
+You need [bun](https://bun.sh); the skill has no other dependencies.
 
-```sh
-ln -s "$PWD/skills/wada-palette" ~/.claude/skills/wada-palette
+**As a Claude Code plugin** (recommended; updates with `/plugin update`):
+
+```
+/plugin marketplace add bohn002/sanzo
+/plugin install wada-palette@sanzo
 ```
 
-It needs [bun](https://bun.sh) and has no other dependencies.
+or from a shell: `claude plugin marketplace add bohn002/sanzo && claude plugin install wada-palette@sanzo`.
+
+**As a plain skill**, from a clone of this repo:
+
+```sh
+./install.sh                       # link into ~/.claude/skills (git pull updates it)
+./install.sh --copy                # copy instead of link
+./install.sh --project ~/code/app  # into that project's .claude/skills
+./install.sh --uninstall           # remove (add --project DIR for a project install)
+```
+
+Restart Claude Code after installing. The skill loads on its own when a
+design task needs a palette, or run it as `/wada-palette`.
 
 ## Try it
 
@@ -36,6 +50,11 @@ bun run typecheck
 bun run build:data     # regenerate data/combinations.json from the pinned source
 bun run verify:data    # integrity + cross-check, writes docs/data-verification.md
 ```
+
+## License
+
+Code: MIT, see [LICENSE](LICENSE). Data: MIT, see
+[LICENSE-DATA.md](skills/wada-palette/LICENSE-DATA.md).
 
 ## Credits
 

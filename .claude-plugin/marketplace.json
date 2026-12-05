@@ -1,0 +1,12 @@
+{
+  "name": "sanzo",
+  "description": "Sanzo Wada color tools for Claude Code",
+  "owner": { "name": "bohn002" },
+  "plugins": [
+    {
+      "name": "wada-palette",
+      "source": "./",
+      "description": "UI palettes from Sanzo Wada's A Dictionary of Color Combinations, mapped to color roles and checked for WCAG AA."
+    }
+  ]
+}

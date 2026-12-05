@@ -1,6 +1,8 @@
 ---
 name: wada-palette
 description: Choose a UI color palette from Sanzo Wada's A Dictionary of Color Combinations (348 combinations), map it onto color roles, and make every text and control pair pass WCAG AA. Use when picking, replacing, or colorizing a palette, when starting a new visual direction, or when impeccable's colorize or new-work flow needs colors.
+license: MIT
+allowed-tools: Bash(bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts *)
 ---
 
 # wada-palette
@@ -16,20 +18,23 @@ colors those decisions need.
 
 ## The tool
 
-All commands run with bun from this skill's folder (the folder holding this
-file), for example `~/.claude/skills/wada-palette` or
-`.claude/skills/wada-palette` in a project:
+All commands run with bun. `${CLAUDE_SKILL_DIR}` is this skill's folder,
+wherever it is installed (plugin, `~/.claude/skills`, or a project's
+`.claude/skills`). Always call the tool through that path:
 
 ```sh
-W="bun <skill-dir>/scripts/wada.ts"
-$W search --size 3 --temp cool --sat muted    # filter by measurable traits
-$W show 241                                   # colors, OKLCH, pairwise contrast
-$W nearest "#e8590c" "#1c7ed6"                # closest Wada colors to existing brand colors
-$W color "sienna"                             # every combination using a named color
-$W sheet 241 13 200 --out wada-sheet.html     # contact sheet with UI previews
-$W roles 241 --mode light --strategy full     # role mapping + contrast report
-$W roles 241 --format css | design-md | meta | json
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts search --size 3 --temp cool --sat muted   # filter by traits
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts show 241                  # colors, OKLCH, pairwise contrast
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts nearest "#e8590c" "#1c7ed6" # closest Wada colors to brand colors
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts color "sienna"            # combinations using a named color
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts sheet 241 13 200 --out wada-sheet.html   # contact sheet
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts roles 241 --mode light --strategy full   # roles + contrast report
+bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts roles 241 --format css    # or design-md | meta | json
 ```
+
+Write the command out in full each time (no shell variables) so it matches
+the skill's allowed-tools rule and runs without a permission prompt. Run
+`bun ${CLAUDE_SKILL_DIR}/scripts/wada.ts help` for every flag.
 
 `roles` exits with code 2 if any required check fails (it should not; every
 combination passes in every mode and strategy, but check anyway after edits).

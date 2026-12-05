@@ -1,0 +1,10 @@
+{
+  "name": "wada-palette",
+  "version": "0.1.0",
+  "description": "UI palettes from Sanzo Wada's A Dictionary of Color Combinations, mapped to color roles and checked for WCAG AA. A companion to the impeccable design skill.",
+  "author": { "name": "bohn002" },
+  "homepage": "https://github.com/bohn002/sanzo",
+  "repository": "https://github.com/bohn002/sanzo",
+  "license": "MIT",
+  "keywords": ["color", "palette", "design", "accessibility", "impeccable", "sanzo-wada"]
+}
