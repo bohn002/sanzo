@@ -43,3 +43,14 @@ Palettes: Sanzo Wada, *A Dictionary of Color Combinations* (Seigensha Art).
 Data: [mattdesl/dictionary-of-colour-combinations](https://github.com/mattdesl/dictionary-of-colour-combinations)
 (MIT), derived from [dblodorn/sanzo-wada](https://github.com/dblodorn/sanzo-wada) (MIT).
 See [LICENSE-DATA.md](skills/wada-palette/LICENSE-DATA.md).
+
+## Sample app
+
+`examples/sample-app` is a small dashboard styled only through the role
+tokens. Render it with any combination, mode, and strategy:
+
+```sh
+bun examples/sample-app/render.ts 241:light 241:dark 139:light:committed 251:light:drenched
+```
+
+Files land in `examples/sample-app/out/` (git-ignored).

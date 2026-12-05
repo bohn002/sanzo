@@ -1,6 +1,6 @@
 # Sanzo: a Wada palette skill for impeccable
 
-Status: phases 1-4 built (2026-12-05); phases 5-6 (Tuber trial, install) next
+Status: phases 1-5 built (2026-12-05); install (phase 6) depends on the open questions
 
 ## Goal
 
@@ -94,7 +94,7 @@ sanzo/
     scripts/wada.ts           # CLI: search | show | roles | sheet | nearest
     scripts/color.ts          # sRGB/OKLab/OKLCH, WCAG contrast, gamut mapping
   tests/                      # bun test
-  examples/tuber-light-table/ # first real trial
+  examples/sample-app/        # generic dashboard for visual checks
 ```
 
 Runtime: **bun + TypeScript, no dependencies** (color math is ~150 lines).
@@ -114,10 +114,10 @@ calls. Python/uv is only used if we want to reconvert CMYK with ICC profiles.
    role preview cards (text on ground, button, chip), contrast badges.
 4. **SKILL.md + references** - when to trigger, the workflow above, how to
    hand off to impeccable, how to pin the palette.
-5. **Tuber "Light Table" trial** - read the current theme, map the six
-   profile gels to nearest Wada colors, propose combinations per age tier and
-   season, run `roles` for light mode, and compare before/after. Needs read
-   access to `~/code/tuber` on the Mac mini.
+5. **Sample app** - `examples/sample-app`: a small dashboard themed only
+   through role tokens, rendered across combinations, modes, and strategies
+   to check the roles look right in a real layout. It caught one bug: in
+   Committed, the primary button used the field color and vanished on it.
 6. **Install** - symlink into `~/.claude/skills/wada-palette`, and add a
    `.claude-plugin/marketplace.json` so it can be installed with
    `/plugin marketplace add bohn002/sanzo`.

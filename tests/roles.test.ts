@@ -38,6 +38,15 @@ describe("roles", () => {
     expect(canvas.adjusted).toBe(false);
   });
 
+  test("committed: the button is never the field color when another color exists", () => {
+    for (const c of data.combinations.filter((x) => x.size >= 3)) {
+      const r = assignRoles(c, data.colors, { strategy: "committed" });
+      const field = r.roles.find((x) => x.role === "field")!;
+      const accent = r.roles.find((x) => x.role === "accent")!;
+      expect(accent.source.index).not.toBe(field.source.index);
+    }
+  });
+
   test("every role names its Wada source color", () => {
     const r = assignRoles(data.combinations[50], data.colors, { mode: "dark" });
     for (const x of r.roles) expect(data.colors[x.source.index].name).toBe(x.source.name);

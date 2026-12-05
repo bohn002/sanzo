@@ -115,7 +115,11 @@ export function assignRoles(
   make("border", border, groundSrc, "dividers and input outlines");
 
   // 3. Accents: remaining colors by chroma.
-  let accentPool = byChroma.filter((c) => c !== groundSrc);
+  // Committed: the most chromatic color becomes the field, so the accent
+  // must be a different color or buttons vanish against the field.
+  const fieldSrc = strategy === "committed" ? byChroma.find((c) => c !== groundSrc) ?? byChroma[0] : undefined;
+  let accentPool = byChroma.filter((c) => c !== groundSrc && c !== fieldSrc);
+  if (!accentPool.length && fieldSrc) accentPool = [fieldSrc];
   if (!accentPool.length) accentPool = [inkSrc];
   const accentNames = ["accent", "accent-2", "accent-3"];
   const accents: Role[] = [];
@@ -127,12 +131,14 @@ export function assignRoles(
   }
 
   // Committed: one saturated color owns large regions (hero, bands).
-  if (strategy === "committed") {
-    const fieldSrc = byChroma.find((c) => c !== groundSrc) ?? byChroma[0];
+  if (fieldSrc) {
     const field = make("field", fieldSrc.hex, fieldSrc, "owns 30-60% of the surface: hero, section bands");
     const onField = bestOn(field.hex, [canvas, text]);
     make("on-field", onField, contrast(onField, canvas) <= contrast(onField, text) ? groundSrc : inkSrc, "text on field");
     check("on-field / field", onField, field.hex, 4.5, "text");
+    const btn = accents[0];
+    if (btn && btn.source.index !== fieldSrc.index) check("accent / field", btn.hex, field.hex, 3, "advisory");
+    else check("accent / field (same color: give buttons on the field the on-field color)", field.hex, field.hex, 3, "advisory");
   }
 
   const primary = accents[0];
