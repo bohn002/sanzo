@@ -29,7 +29,7 @@ export function contactSheet(combos: Combo[], data: Data, opts: { mode?: Mode; t
       <a style="color:${v.accent}">Link</a><span class="dots">${accents}</span></div>
     </div>
   </div>
-  <footer>${r.strategy} · ${fails ? `<em>${fails} check${fails > 1 ? "s" : ""} fail</em>` : "AA passes"} · <code>wada roles ${c.id} --mode ${mode}</code></footer>
+  <footer><span>${r.strategy} · ${fails ? `<em>${fails} check${fails > 1 ? "s" : ""} fail</em>` : "AA passes"}</span><code>wada roles ${c.id} --mode ${mode}</code></footer>
 </article>`;
   });
   return `<!DOCTYPE html>

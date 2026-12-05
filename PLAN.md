@@ -1,6 +1,6 @@
 # Sanzo: a Wada palette skill for impeccable
 
-Status: **plan, awaiting go-ahead** (2026-12-05)
+Status: phases 1-4 built (2026-12-05); phases 5-6 (Tuber trial, install) next
 
 ## Goal
 
